@@ -1,0 +1,15 @@
+{
+  "name": "Dondurma Oyunu",
+  "short_name": "Dondurma",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff6b8b",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
