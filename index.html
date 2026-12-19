@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#ff5d8f" />
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json?v=20261219" />
   <title>Dondurma Tezgâhı</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -141,6 +141,12 @@
   </div>
 
   <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
+      });
+    }
+
     const FLAVORS = [
       { id: "vanilla", name: "Vanilya", top: "#fffdf5", shade: "#fde68a" },
       { id: "strawberry", name: "Çilek", top: "#ffe4e6", shade: "#fb7185" },
@@ -299,7 +305,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, 330);
 
-      // Güneş ışığı
       const sun = ctx.createRadialGradient(372, 64, 5, 372, 64, 78);
       sun.addColorStop(0, "rgba(255,250,205,0.98)");
       sun.addColorStop(0.5, "rgba(253,224,71,0.32)");
@@ -309,7 +314,6 @@
       ctx.arc(372, 64, 78, 0, Math.PI * 2);
       ctx.fill();
 
-      // Bulutlar
       [0, 1, 2].forEach(i => {
         const cx = ((t * 15 + i * 165) % (canvas.width + 140)) - 70;
         const cy = 54 + (i % 2) * 26;
@@ -321,7 +325,6 @@
         ctx.fill();
       });
 
-      // Dükkan genişlemesi: yan binalar ve tenteler
       if (stageIdx >= 1) {
         ctx.fillStyle = "#ffe5ec";
         ctx.fillRect(14, 155, 92, 130);
@@ -335,7 +338,6 @@
         ctx.fillRect(330, 140, 102, 18);
       }
       if (stageIdx >= 3) {
-        // Saray kubbesi ve ışık şeritleri
         ctx.fillStyle = "#ffd166";
         ctx.beginPath();
         ctx.arc(220, 145, 58, Math.PI, 0);
@@ -349,7 +351,6 @@
         }
       }
 
-      // Ağaçlar
       [42, 128, 224, 318, 402].forEach((tx, idx) => {
         const sway = Math.sin(t * 1.6 + idx) * 2.8;
         ctx.fillStyle = "#6c452b";
@@ -362,7 +363,6 @@
         });
       });
 
-      // Kaldırım
       const road = ctx.createLinearGradient(0, 282, 0, canvas.height);
       road.addColorStop(0, "#e2e8f0");
       road.addColorStop(1, "#94a3b8");
@@ -451,7 +451,6 @@
         ["#fefce8", "#a16207"]
       ][stageIdx];
 
-      // Tezgâh gövdesi
       const grad = ctx.createLinearGradient(0, y, 0, canvas.height);
       grad.addColorStop(0, palette[0]);
       grad.addColorStop(1, palette[1]);
@@ -460,31 +459,26 @@
       ctx.roundRect(10, y, canvas.width - 20, 270, 28);
       ctx.fill();
 
-      // Üst gömme mermer tabela
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
       ctx.roundRect(6, y - 14, canvas.width - 12, 30, 14);
       ctx.fill();
 
-      // 6 gömme dondurma kabı
       FLAVORS.forEach((f, i) => {
         const tx = 22 + (i % 3) * 134;
         const ty = y + 28 + Math.floor(i / 3) * 64;
         if (ty > canvas.height) return;
 
-        // Çelik gömme yuva
         ctx.fillStyle = "#cbd5e1";
         ctx.beginPath();
         ctx.roundRect(tx - 3, ty - 3, 128, 52, 16);
         ctx.fill();
 
-        // İç gölge
         ctx.fillStyle = "#475569";
         ctx.beginPath();
         ctx.roundRect(tx, ty, 122, 46, 14);
         ctx.fill();
 
-        // Dondurma kütlesi
         const g = ctx.createRadialGradient(tx + 46, ty + 14, 4, tx + 61, ty + 23, 42);
         g.addColorStop(0, f.top);
         g.addColorStop(1, f.shade);
@@ -499,7 +493,6 @@
         ctx.fillText(f.name, tx + 61, ty + 41);
       });
 
-      // Külah önizleme
       if (tray.length > 0) {
         const cx = canvas.width - 62;
         const cy = y - 24;
@@ -533,7 +526,6 @@
         if (customerX >= canvas.width * 0.5) {
           customerX = canvas.width * 0.5;
           walking = false;
-          // Müşteri siparişi isteyince kamera tezgâha döner
           camTimer = setTimeout(() => {
             targetCam = 1;
           }, 1150);
@@ -542,7 +534,6 @@
 
       drawWorld(t, stageIdx);
 
-      // Tezgâha dönünce müşteri hafifçe (yarı saydam) görünür kalır
       const custY = 335 - camProgress * 122;
       const custScale = 1 - camProgress * 0.3;
       const custAlpha = 1 - camProgress * 0.58;
@@ -550,7 +541,6 @@
 
       drawCounterWithRecessedTubs(camProgress, stageIdx);
 
-      // Partiküller
       particles = particles.filter(pt => pt.life > 0);
       particles.forEach(pt => {
         pt.x += pt.vx;
@@ -598,8 +588,3 @@
   </script>
 </body>
 </html>
- 
-          
-    
-      
-        
