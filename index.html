@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
@@ -11,613 +11,516 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      background: linear-gradient(160deg, #1b2234 0%, #2d1f38 100%);
-      color: #1f2430;
+      background: radial-gradient(circle at top, #273049 0%, #141824 75%);
       font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
+      padding: 8px;
     }
-    .phone-frame {
+    .app {
       width: 100%;
       max-width: 440px;
-      height: 92dvh;
-      max-height: 820px;
-      background: #fff9f6;
-      border-radius: 32px;
+      height: 94dvh;
+      max-height: 840px;
+      border-radius: 30px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      background: #1a2030;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
     }
-    .hud {
-      background: rgba(30, 36, 54, 0.92);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      padding: 12px 16px;
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 11px 16px;
+      color: #fff;
       font-size: 13px;
       font-weight: 800;
-      z-index: 30;
+      background: rgba(18, 22, 34, 0.9);
     }
-    .hud-group { display: flex; gap: 8px; }
-    .pill {
+    .badges { display: flex; gap: 8px; }
+    .badge {
       background: rgba(255, 255, 255, 0.14);
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .mini-customer-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      background: linear-gradient(90deg, #ffe8f0 0%, #fff4e6 100%);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      z-index: 25;
-    }
-    .mini-face {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      flex-shrink: 0;
-    }
-    .mini-order {
-      font-size: 12px;
-      font-weight: 800;
-      color: #3a2335;
-      line-height: 1.25;
-    }
-    .camera-viewport {
-      position: relative;
+    canvas#gameCanvas {
+      width: 100%;
       flex: 1;
-      overflow: hidden;
-      background: linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 56%, #bbf7d0 56%, #86efac 100%);
+      display: block;
+      touch-action: manipulation;
     }
-    .camera-track {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 200%;
-      transform: translateY(0%);
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    .panel {
+      background: #fff8f4;
+      padding: 12px 14px 14px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
-    .camera-track.to-counter {
-      transform: translateY(-50%);
-    }
-    .scene-customer {
-      position: relative;
-      width: 100%;
-      height: 50%;
-      overflow: hidden;
-    }
-    .sun {
-      position: absolute;
-      top: 18px;
-      right: 22px;
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background: radial-gradient(circle, #fef08a, #fbbf24);
-      box-shadow: 0 0 28px rgba(251, 191, 36, 0.65);
-    }
-    .trees {
-      position: absolute;
-      left: 0; right: 0; bottom: 24%;
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-end;
-      padding: 0 10px;
-      pointer-events: none;
-    }
-    .tree {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: breeze 3.6s ease-in-out infinite;
-    }
-    .tree:nth-child(2) { animation-delay: 0.7s; }
-    .tree:nth-child(3) { animation-delay: 1.4s; }
-    .tree:nth-child(4) { animation-delay: 2.1s; }
-    @keyframes breeze {
-      0%, 100% { transform: rotate(-1.5deg); }
-      50% { transform: rotate(1.8deg); }
-    }
-    .tree-crown {
-      width: 72px;
-      height: 62px;
-      border-radius: 46% 54% 48% 52%;
-      background: linear-gradient(160deg, #4ade80, #16a34a);
-      box-shadow: 0 8px 18px rgba(21, 128, 61, 0.22);
-    }
-    .tree-trunk {
-      width: 14px;
-      height: 36px;
-      border-radius: 0 0 8px 8px;
-      background: #8d5b3c;
-      margin-top: -6px;
-    }
-    .sidewalk {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 26%;
-      background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
-      border-top: 3px solid rgba(255, 255, 255, 0.75);
-      border-radius: 28px 28px 0 0;
-    }
-    .speech {
-      position: absolute;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 20px;
-      padding: 9px 15px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #272643;
-      white-space: nowrap;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
-      z-index: 6;
-    }
-    .customer {
-      position: absolute;
-      bottom: 15%;
-      left: -140px;
-      transform: translateX(0);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: left 1.75s cubic-bezier(0.25, 0.85, 0.35, 1);
-      z-index: 5;
-    }
-    .customer.arrived {
-      left: 50%;
-      transform: translateX(-50%);
-    }
-    .char-body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .walking .char-body {
-      animation: hop 0.42s ease-in-out infinite;
-    }
-    @keyframes hop {
-      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-      50% { transform: translateY(-9px) rotate(1.5deg); }
-    }
-    .hat {
-      width: 44px;
-      height: 14px;
-      border-radius: 14px 14px 6px 6px;
-      margin-bottom: -6px;
-      z-index: 3;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-    }
-    .head {
-      width: 56px;
-      height: 56px;
-      border-radius: 24px;
-      position: relative;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
-    }
-    .hair {
-      position: absolute;
-      top: -4px;
-      left: 2px;
-      right: 2px;
-      height: 22px;
-      border-radius: 20px 20px 10px 10px;
-    }
-    .eyes {
-      position: absolute;
-      top: 25px;
-      left: 12px;
-      right: 12px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .eyes::before, .eyes::after {
-      content: "";
-      width: 7px;
-      height: 8px;
-      border-radius: 999px;
-      background: #1e2433;
-    }
-    .smile {
-      position: absolute;
-      bottom: 11px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 14px;
-      height: 7px;
-      border-bottom: 3px solid #1e2433;
-      border-radius: 0 0 12px 12px;
-    }
-    .torso-row {
-      display: flex;
-      align-items: flex-start;
-      margin-top: -3px;
-    }
-    .arm {
-      width: 12px;
-      height: 36px;
-      border-radius: 999px;
-      margin-top: 4px;
-      transform-origin: top center;
-      opacity: 0.95;
-    }
-    .arm.left { margin-right: -3px; }
-    .arm.right { margin-left: -3px; }
-    .walking .arm.left { animation: swingL 0.42s ease-in-out infinite alternate; }
-    .walking .arm.right { animation: swingR 0.42s ease-in-out infinite alternate; }
-    .torso {
-      width: 62px;
-      height: 52px;
-      border-radius: 18px 18px 12px 12px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-    }
-    .legs {
-      display: flex;
-      gap: 10px;
-      margin-top: -3px;
-    }
-    .leg {
-      width: 16px;
-      height: 38px;
-      border-radius: 10px;
-      transform-origin: top center;
-    }
-    .walking .leg.left { animation: legL 0.42s ease-in-out infinite alternate; }
-    .walking .leg.right { animation: legR 0.42s ease-in-out infinite alternate; }
-    @keyframes swingL { from { transform: rotate(-28deg); } to { transform: rotate(26deg); } }
-    @keyframes swingR { from { transform: rotate(26deg); } to { transform: rotate(-28deg); } }
-    @keyframes legL { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
-    @keyframes legR { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
-    .cam-btn {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      z-index: 10;
-      background: rgba(30, 36, 54, 0.9);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 12px;
-      font-weight: 800;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      cursor: pointer;
-    }
-    .scene-counter {
-      position: relative;
-      width: 100%;
-      height: 50%;
-      background: linear-gradient(180deg, #fff1f5 0%, #ffe8d6 60%, #f5d0c5 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 12px 14px 16px;
-    }
-    .counter-box {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 26px;
-      padding: 14px;
-      box-shadow: 0 14px 32px rgba(90, 48, 72, 0.14);
-    }
-    .counter-top-row {
+    .order-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
       font-size: 12px;
       font-weight: 800;
-      color: #3f3d56;
+      color: #2c2540;
+      margin-bottom: 9px;
     }
     .tubs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
     }
     .tub {
       border: none;
-      border-radius: 16px;
-      padding: 10px 6px;
-      text-align: center;
+      border-radius: 15px;
+      padding: 9px 6px;
       font-size: 12px;
       font-weight: 800;
       color: #1f2430;
       cursor: pointer;
-      box-shadow: inset 0 10px 0 rgba(255, 255, 255, 0.45), 0 6px 14px rgba(0, 0, 0, 0.08);
-      transition: transform 0.12s ease;
+      box-shadow: inset 0 9px 0 rgba(255, 255, 255, 0.48), 0 5px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.1s ease;
     }
-    .tub:active { transform: scale(0.96); }
-    .tray-area {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #fff8f8;
-      border-radius: 18px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      min-height: 70px;
-      box-shadow: inset 0 2px 8px rgba(255, 93, 143, 0.1);
-    }
-    .cup-preview {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .cone {
-      width: 0; height: 0;
-      border-left: 19px solid transparent;
-      border-right: 19px solid transparent;
-      border-top: 34px solid #e09f5a;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
-    }
-    .scoops-row { display: flex; gap: 6px; align-items: center; }
-    .scoop-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.14), 0 4px 8px rgba(0, 0, 0, 0.12);
-    }
-    .controls {
+    .tub:active { transform: scale(0.95); }
+    .actions {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.35fr;
-      gap: 8px;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 7px;
     }
     .btn {
       border: none;
-      border-radius: 16px;
-      padding: 11px 8px;
-      font-weight: 800;
+      border-radius: 14px;
+      padding: 10px 8px;
       font-size: 12px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
     }
     .btn-clear { background: #e2e8f0; color: #1e293b; }
-    .btn-back { background: #fde68a; color: #451a03; }
-    .btn-serve { background: linear-gradient(135deg, #34d399, #10b981); color: #fff; }
-    .msg {
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 800;
+    .btn-cam { background: #fde68a; color: #451a03; }
+    .btn-serve { background: linear-gradient(135deg, #fb7185, #ec4899); color: #fff; }
+    .status {
+      margin-top: 7px;
       min-height: 16px;
       text-align: center;
-      color: #be185d;
+      font-size: 12px;
+      font-weight: 800;
+      color: #9d174d;
     }
   </style>
 </head>
 <body>
-  <div class="phone-frame">
-    <div class="hud">
+  <div class="app">
+    <div class="topbar">
       <span>DONDURMA TEZGÂHI</span>
-      <div class="hud-group">
-        <span class="pill">Puan: <b id="score">0</b></span>
-        <span class="pill">Süre: <b id="time">60</b>s</span>
+      <div class="badges">
+        <span class="badge">Puan: <b id="scoreEl">0</b></span>
+        <span class="badge">Süre: <b id="timeEl">60</b>s</span>
       </div>
     </div>
 
-    <div class="mini-customer-bar">
-      <div class="mini-face" id="miniFace">😊</div>
-      <div class="mini-order" id="miniOrder">Müşteri yolda...</div>
-    </div>
+    <canvas id="gameCanvas" width="440" height="470"></canvas>
 
-    <div class="camera-viewport">
-      <div class="camera-track" id="cameraTrack">
-        <div class="scene-customer">
-          <div class="sun"></div>
-          <div class="speech" id="speech">Müşteri geliyor...</div>
-          <div class="trees">
-            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
-            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
-            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
-            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
-          </div>
-          <div class="sidewalk"></div>
-          <div class="customer walking" id="customer">
-            <div class="char-body">
-              <div class="hat" id="hat"></div>
-              <div class="head" id="head">
-                <div class="hair" id="hair"></div>
-                <div class="eyes"></div>
-                <div class="smile"></div>
-              </div>
-              <div class="torso-row">
-                <div class="arm left" id="armL"></div>
-                <div class="torso" id="torso"></div>
-                <div class="arm right" id="armR"></div>
-              </div>
-              <div class="legs">
-                <div class="leg left" id="legL"></div>
-                <div class="leg right" id="legR"></div>
-              </div>
-            </div>
-          </div>
-          <button class="cam-btn" id="toCounterBtn">Tezgâha Dön ↓</button>
-        </div>
-
-        <div class="scene-counter">
-          <div class="counter-box">
-            <div class="counter-top-row">
-              <span id="orderLabel">Sipariş: -</span>
-              <span id="comboLabel">0x</span>
-            </div>
-
-            <div class="tubs" id="tubs"></div>
-
-            <div class="tray-area">
-              <div class="cup-preview">
-                <div class="cone"></div>
-                <div class="scoops-row" id="scoopsRow"></div>
-              </div>
-              <small id="countLabel">0/3 top</small>
-            </div>
-
-            <div class="controls">
-              <button class="btn btn-clear" id="clearBtn">Temizle</button>
-              <button class="btn btn-back" id="backBtn">Müşteri ↑</button>
-              <button class="btn btn-serve" id="serveBtn">Servis Et</button>
-            </div>
-            <div class="msg" id="msg"></div>
-          </div>
-        </div>
+    <div class="panel">
+      <div class="order-strip">
+        <span id="orderEl">Sipariş bekleniyor...</span>
+        <span id="trayEl">Külah: 0/3</span>
       </div>
+      <div class="tubs" id="tubsEl"></div>
+      <div class="actions">
+        <button class="btn btn-clear" id="clearBtn">Temizle</button>
+        <button class="btn btn-cam" id="camBtn">Görünüm</button>
+        <button class="btn btn-serve" id="serveBtn">Servis Et</button>
+      </div>
+      <div class="status" id="statusEl"></div>
     </div>
   </div>
 
   <script>
     const FLAVORS = [
-      { id: "vanilla", name: "Vanilya", color: "#fef08a" },
-      { id: "strawberry", name: "Çilek", color: "#fda4af" },
-      { id: "choco", name: "Çiko", color: "#b07d62" },
-      { id: "pistachio", name: "Antep", color: "#a3e635" },
-      { id: "lemon", name: "Limon", color: "#fde047" },
-      { id: "berry", name: "Böğürtlen", color: "#c084fc" }
+      { id: "vanilla", name: "Vanilya", top: "#fffbeb", shade: "#fde68a" },
+      { id: "strawberry", name: "Çilek", top: "#ffe4e6", shade: "#fb7185" },
+      { id: "choco", name: "Çiko", top: "#a16207", shade: "#713f12" },
+      { id: "pistachio", name: "Antep", top: "#ecfccb", shade: "#84cc16" },
+      { id: "lemon", name: "Limon", top: "#fef9c3", shade: "#eab308" },
+      { id: "berry", name: "Böğürtlen", top: "#f3e8ff", shade: "#9333ea" }
     ];
 
-    const PROFILES = [
-      { name: "Defne", emoji: "😄", skin: "#fed7aa", hair: "#451a03", shirt: "#fb7185", pants: "#334155", hat: "#f43f5e" },
-      { name: "Kaan", emoji: "😎", skin: "#f5cba7", hair: "#1e293b", shirt: "#38bdf8", pants: "#1e3a8a", hat: "#0284c7" },
-      { name: "Selin", emoji: "🥰", skin: "#fde68a", hair: "#92400e", shirt: "#c084fc", pants: "#475569", hat: "#a855f7" },
-      { name: "Emir", emoji: "🤩", skin: "#d6a37a", hair: "#0f172a", shirt: "#34d399", pants: "#1f2937", hat: "#059669" },
-      { name: "Mira", emoji: "😋", skin: "#fed7aa", hair: "#b45309", shirt: "#fbbf24", pants: "#374151", hat: "#d97706" },
-      { name: "Arda", emoji: "😁", skin: "#e0ac69", hair: "#27272a", shirt: "#60a5fa", pants: "#1e293b", hat: "#2563eb" }
+    const CUSTOMERS = [
+      { name: "Defne", skin: "#f7cfa9", hair: "#4b2c20", shirt: "#f472b6", pants: "#334155", hat: "#fb7185", mood: "happy" },
+      { name: "Kaan", skin: "#e8b992", hair: "#1f2937", shirt: "#38bdf8", pants: "#1e3a8a", hat: "#0284c7", mood: "cool" },
+      { name: "Selin", skin: "#fbd5b5", hair: "#9a3412", shirt: "#c084fc", pants: "#475569", hat: "#a855f7", mood: "joy" },
+      { name: "Emir", skin: "#c88d63", hair: "#111827", shirt: "#34d399", pants: "#1f2937", hat: "#059669", mood: "grin" },
+      { name: "Mira", skin: "#f5cba7", hair: "#78350f", shirt: "#fbbf24", pants: "#3f3f46", hat: "#d97706", mood: "joy" }
     ];
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
 
     let score = 0, combo = 0, timeLeft = 60, running = true;
-    let order = [], picked = [], cameraTimer = null, lastProfileIdx = -1;
+    let lastCustomerIdx = -1;
+    let currentCustomer = null;
+    let order = [], tray = [];
+    let camProgress = 0; // 0: sokak/müşteri, 1: tezgâh (müşteri arka planda görünür)
+    let targetCam = 0;
+    let customerX = -70;
+    let walking = true;
+    let camTimer = null;
+    let reactionText = "";
+    let reactionTimer = 0;
 
-    const track = document.getElementById("cameraTrack");
-    const customer = document.getElementById("customer");
-    const speech = document.getElementById("speech");
+    function pickCustomer() {
+      let idx = Math.floor(Math.random() * CUSTOMERS.length);
+      if (idx === lastCustomerIdx) idx = (idx + 1) % CUSTOMERS.length;
+      lastCustomerIdx = idx;
+      currentCustomer = CUSTOMERS[idx];
 
-    function nextProfile() {
-      let idx = Math.floor(Math.random() * PROFILES.length);
-      if (idx === lastProfileIdx) idx = (idx + 1) % PROFILES.length;
-      lastProfileIdx = idx;
-      const p = PROFILES[idx];
-
-      document.getElementById("head").style.background = p.skin;
-      document.getElementById("hair").style.background = p.hair;
-      document.getElementById("torso").style.background = p.shirt;
-      document.getElementById("armL").style.background = p.shirt;
-      document.getElementById("armR").style.background = p.shirt;
-      document.getElementById("legL").style.background = p.pants;
-      document.getElementById("legR").style.background = p.pants;
-      document.getElementById("hat").style.background = p.hat;
-
-      const miniFace = document.getElementById("miniFace");
-      miniFace.textContent = p.emoji;
-      miniFace.style.background = p.shirt;
-      return p;
-    }
-
-    function pickOrder() {
-      const p = nextProfile();
-      const n = 2 + Math.floor(Math.random() * 2);
-      order = Array.from({ length: n }, () => FLAVORS[Math.floor(Math.random() * FLAVORS.length)]);
-      const text = order.map(f => f.name).join(" + ");
-      document.getElementById("orderLabel").textContent = `${p.name}: ${text}`;
-      document.getElementById("miniOrder").textContent = `${p.name} bekliyor: ${text}`;
-      speech.textContent = `${p.name}: ${text} alabilir miyim?`;
+      const count = 2 + Math.floor(Math.random() * 2);
+      order = Array.from({ length: count }, () => FLAVORS[Math.floor(Math.random() * FLAVORS.length)]);
+      document.getElementById("orderEl").textContent =
+        `${currentCustomer.name}: ${order.map(f => f.name).join(" + ")}`;
     }
 
     function spawnCustomer() {
-      clearTimeout(cameraTimer);
-      pickOrder();
-      track.classList.remove("to-counter");
-      customer.style.transition = "none";
-      customer.classList.remove("arrived");
-      customer.classList.add("walking");
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          customer.style.transition = "left 1.75s cubic-bezier(0.25, 0.85, 0.35, 1)";
-          customer.classList.add("arrived");
-        });
-      });
-      setTimeout(() => {
-        customer.classList.remove("walking");
-        cameraTimer = setTimeout(() => {
-          track.classList.add("to-counter");
-        }, 1450);
-      }, 1800);
+      clearTimeout(camTimer);
+      pickCustomer();
+      customerX = -75;
+      walking = true;
+      targetCam = 0;
+      reactionText = "";
     }
 
-    function renderPicked() {
-      const row = document.getElementById("scoopsRow");
-      row.innerHTML = picked.map(f => `<div class="scoop-dot" style="background:${f.color}"></div>`).join("");
-      document.getElementById("countLabel").textContent = `${picked.length}/3 top`;
+    function updateTrayUI() {
+      document.getElementById("trayEl").textContent = `Külah: ${tray.length}/3`;
     }
 
     function initTubs() {
-      const tubs = document.getElementById("tubs");
-      tubs.innerHTML = "";
+      const wrap = document.getElementById("tubsEl");
+      wrap.innerHTML = "";
       FLAVORS.forEach(f => {
-        const div = document.createElement("div");
-        div.className = "tub";
-        div.style.background = f.color;
-        div.textContent = f.name;
-        div.onclick = () => {
-          if (!running || picked.length >= 3) return;
-          picked.push(f);
-          renderPicked();
-          document.getElementById("msg").textContent = "";
+        const btn = document.createElement("button");
+        btn.className = "tub";
+        btn.style.background = f.shade;
+        btn.textContent = f.name;
+        btn.onclick = () => {
+          if (!running || tray.length >= 3) return;
+          tray.push(f);
+          updateTrayUI();
+          document.getElementById("statusEl").textContent = "";
         };
-        tubs.appendChild(div);
+        wrap.appendChild(btn);
       });
     }
 
-    document.getElementById("toCounterBtn").onclick = () => track.classList.add("to-counter");
-    document.getElementById("backBtn").onclick = () => track.classList.remove("to-counter");
-
     document.getElementById("clearBtn").onclick = () => {
-      picked = [];
-      renderPicked();
-      document.getElementById("msg").textContent = "Temizlendi.";
+      tray = [];
+      updateTrayUI();
+      document.getElementById("statusEl").textContent = "Külah temizlendi.";
+    };
+
+    document.getElementById("camBtn").onclick = () => {
+      targetCam = targetCam === 0 ? 1 : 0;
     };
 
     document.getElementById("serveBtn").onclick = () => {
       if (!running) return;
-      const ok = picked.length === order.length && picked.every((p, i) => p.id === order[i].id);
-      const msg = document.getElementById("msg");
+      const ok = tray.length === order.length && tray.every((t, i) => t.id === order[i].id);
+      const status = document.getElementById("statusEl");
       if (ok) {
         combo += 1;
         const pts = 15 + (combo - 1) * 5;
         score += pts;
-        document.getElementById("score").textContent = score;
-        document.getElementById("comboLabel").textContent = `${combo}x`;
-        msg.textContent = `Harika! +${pts} puan. Yeni müşteri geliyor...`;
-        picked = [];
-        renderPicked();
-        setTimeout(spawnCustomer, 650);
+        document.getElementById("scoreEl").textContent = score;
+        reactionText = `Harika! +${pts}`;
+        reactionTimer = 90;
+        status.textContent = `Afiyet olsun! +${pts} puan.`;
+        tray = [];
+        updateTrayUI();
+        setTimeout(spawnCustomer, 950);
       } else {
         combo = 0;
-        document.getElementById("comboLabel").textContent = "0x";
-        msg.textContent = "Sipariş tutmadı, tekrar dene.";
+        reactionText = "Bu değil :/";
+        reactionTimer = 70;
+        status.textContent = "Siparişle eşleşmedi, tekrar dene.";
       }
     };
 
+    function drawSkyAndTrees(t) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 310);
+      sky.addColorStop(0, "#56b4f9");
+      sky.addColorStop(0.65, "#bfe7ff");
+      sky.addColorStop(1, "#fef6e4");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, canvas.width, 320);
+
+      // Güneş ve yumuşak hale
+      const sunGrad = ctx.createRadialGradient(365, 68, 6, 365, 68, 72);
+      sunGrad.addColorStop(0, "rgba(255,247,194,0.95)");
+      sunGrad.addColorStop(0.45, "rgba(253,224,71,0.35)");
+      sunGrad.addColorStop(1, "rgba(253,224,71,0)");
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(365, 68, 72, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bulutlar
+      [0, 1, 2].forEach(i => {
+        const cx = ((t * 14 + i * 170) % (canvas.width + 140)) - 70;
+        const cy = 58 + (i % 2) * 28;
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+        ctx.arc(cx + 18, cy - 6, 24, 0, Math.PI * 2);
+        ctx.arc(cx + 38, cy, 18, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Uzak tepeler
+      ctx.fillStyle = "#88c9a1";
+      ctx.beginPath();
+      ctx.moveTo(0, 250);
+      ctx.quadraticCurveTo(110, 185, 230, 242);
+      ctx.quadraticCurveTo(350, 195, 440, 245);
+      ctx.lineTo(440, 320);
+      ctx.lineTo(0, 320);
+      ctx.fill();
+
+      // Katmanlı ağaçlar
+      const treePositions = [35, 118, 225, 325, 405];
+      treePositions.forEach((tx, idx) => {
+        const sway = Math.sin(t * 1.4 + idx) * 2.5;
+        const groundY = 286;
+
+        // Gövde
+        ctx.fillStyle = "#6d462b";
+        ctx.fillRect(tx - 6, groundY - 58, 12, 60);
+
+        // Yaprak kümeleri
+        const colors = ["#2d6a4f", "#40916c", "#52b788"];
+        colors.forEach((col, ci) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(tx + sway * (ci * 0.4), groundY - 68 - ci * 14, 28 - ci * 4, 0, Math.PI * 2);
+          ctx.arc(tx - 16 + sway * 0.5, groundY - 56 - ci * 8, 20 - ci * 2, 0, Math.PI * 2);
+          ctx.arc(tx + 17 + sway * 0.5, groundY - 58 - ci * 8, 21 - ci * 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      // Kaldırım
+      const roadGrad = ctx.createLinearGradient(0, 280, 0, canvas.height);
+      roadGrad.addColorStop(0, "#d8dee9");
+      roadGrad.addColorStop(1, "#9aa5b1");
+      ctx.fillStyle = roadGrad;
+      ctx.fillRect(0, 280, canvas.width, canvas.height - 280);
+    }
+
+    function drawCustomer(t, x, y, scale, isWalking) {
+      const p = currentCustomer;
+      if (!p) return;
+      const hop = isWalking ? Math.abs(Math.sin(t * 9)) * -10 : Math.sin(t * 2.6) * 2;
+      const stride = isWalking ? Math.sin(t * 9) * 14 : 0;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      // Zemin gölgesi
+      ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 34, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.translate(0, hop);
+
+      // Bacaklar
+      ctx.lineCap = "round";
+      ctx.strokeStyle = p.pants;
+      ctx.lineWidth = 13;
+      ctx.beginPath();
+      ctx.moveTo(-10, -44);
+      ctx.lineTo(-10 + stride, -4);
+      ctx.moveTo(10, -44);
+      ctx.lineTo(10 - stride, -4);
+      ctx.stroke();
+
+      // Kollar
+      ctx.strokeStyle = p.shirt;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.moveTo(-22, -88);
+      ctx.lineTo(-28 - stride * 0.6, -54);
+      ctx.moveTo(22, -88);
+      ctx.lineTo(28 + stride * 0.6, -54);
+      ctx.stroke();
+
+      // Gövde
+      ctx.fillStyle = p.shirt;
+      ctx.beginPath();
+      ctx.roundRect(-24, -96, 48, 56, 16);
+      ctx.fill();
+
+      // Kafa
+      ctx.fillStyle = p.skin;
+      ctx.beginPath();
+      ctx.arc(0, -124, 26, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Saç
+      ctx.fillStyle = p.hair;
+      ctx.beginPath();
+      ctx.arc(0, -131, 26, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.fill();
+
+      // Şapka
+      ctx.fillStyle = p.hat;
+      ctx.beginPath();
+      ctx.roundRect(-22, -155, 44, 14, 7);
+      ctx.fill();
+
+      // Gözler (göz kırpma)
+      const blink = Math.sin(t * 1.1) > 0.97;
+      ctx.fillStyle = "#1e293b";
+      if (blink) {
+        ctx.fillRect(-13, -125, 8, 2);
+        ctx.fillRect(5, -125, 8, 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(-9, -125, 3.5, 0, Math.PI * 2);
+        ctx.arc(9, -125, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Gülümseme
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(0, -117, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Konuşma / tepki balonu
+      const label = reactionTimer > 0 ? reactionText : `${p.name}: ${order.map(f => f.name).join(", ")}`;
+      ctx.font = "700 12px system-ui, sans-serif";
+      const tw = ctx.measureText(label).width + 20;
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.beginPath();
+      ctx.roundRect(-tw / 2, -198, tw, 28, 14);
+      ctx.fill();
+      ctx.fillStyle = "#1f2430";
+      ctx.textAlign = "center";
+      ctx.fillText(label, 0, -180);
+
+      ctx.restore();
+    }
+
+    function drawCounter(cam) {
+      // Kamera tezgâha indikçe tezgâh yukarı kayar; müşteri üstte görünür kalır
+      const counterY = 470 - cam * 238;
+
+      // Tezgâh gövdesi
+      const bodyGrad = ctx.createLinearGradient(0, counterY, 0, canvas.height);
+      bodyGrad.addColorStop(0, "#fff5f7");
+      bodyGrad.addColorStop(0.22, "#fbcfe8");
+      bodyGrad.addColorStop(1, "#9d174d");
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      ctx.roundRect(14, counterY, canvas.width - 28, 260, 26);
+      ctx.fill();
+
+      // Üst mermer tezgâh
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(8, counterY - 12, canvas.width - 16, 26, 12);
+      ctx.fill();
+
+      // Tezgâh üstündeki 6 dondurma küveti
+      const startX = 26;
+      const gap = 66;
+      FLAVORS.forEach((f, i) => {
+        const tx = startX + (i % 3) * 132;
+        const ty = counterY + 26 + Math.floor(i / 3) * 62;
+        if (ty > canvas.height) return;
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, 118, 46, 12);
+        ctx.fill();
+
+        const scoopGrad = ctx.createRadialGradient(tx + 48, ty + 14, 4, tx + 59, ty + 23, 38);
+        scoopGrad.addColorStop(0, f.top);
+        scoopGrad.addColorStop(1, f.shade);
+        ctx.fillStyle = scoopGrad;
+        ctx.beginPath();
+        ctx.ellipse(tx + 59, ty + 22, 46, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "700 11px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(f.name, tx + 59, ty + 42);
+      });
+
+      // Seçili külah önizlemesi
+      if (tray.length > 0) {
+        const cx = canvas.width - 68;
+        const cy = counterY - 26;
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.moveTo(cx - 18, cy);
+        ctx.lineTo(cx + 18, cy);
+        ctx.lineTo(cx, cy + 34);
+        ctx.closePath();
+        ctx.fill();
+
+        tray.forEach((f, i) => {
+          ctx.fillStyle = f.shade;
+          ctx.beginPath();
+          ctx.arc(cx + (i - (tray.length - 1) / 2) * 13, cy - 8 - i * 4, 11, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    function loop(now) {
+      const t = now / 1000;
+      camProgress += (targetCam - camProgress) * 0.08;
+
+      if (walking) {
+        customerX += 2.3;
+        if (customerX >= canvas.width * 0.5) {
+          customerX = canvas.width * 0.5;
+          walking = false;
+          camTimer = setTimeout(() => {
+            targetCam = 1;
+          }, 1500);
+        }
+      }
+      if (reactionTimer > 0) reactionTimer -= 1;
+
+      drawSkyAndTrees(t);
+
+      // Tezgâha dönünce müşteri kaybolmaz; üst-arka planda küçülerek durur
+      const custY = 335 - camProgress * 115;
+      const custScale = 1 - camProgress * 0.28;
+      drawCustomer(t, customerX, custY, custScale, walking);
+
+      drawCounter(camProgress);
+      requestAnimationFrame(loop);
+    }
+
     initTubs();
-    renderPicked();
+    updateTrayUI();
     spawnCustomer();
+    requestAnimationFrame(loop);
 
     setInterval(() => {
       if (!running) return;
       timeLeft -= 1;
-      document.getElementById("time").textContent = Math.max(0, timeLeft);
+      document.getElementById("timeEl").textContent = Math.max(0, timeLeft);
       if (timeLeft <= 0) {
         running = false;
-        document.getElementById("msg").textContent = `Süre bitti! Puan: ${score}`;
+        document.getElementById("statusEl").textContent = `Süre bitti! Toplam puan: ${score}`;
       }
     }, 1000);
   </script>
@@ -625,4 +528,8 @@
 </html>
 
 
+            
       
+      
+
+                    i
