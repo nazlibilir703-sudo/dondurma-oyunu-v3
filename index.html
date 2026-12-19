@@ -11,7 +11,7 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      background: radial-gradient(circle at top, #273049 0%, #141824 75%);
+      background: radial-gradient(circle at top, #2c3754 0%, #111521 78%);
       font-family: system-ui, -apple-system, sans-serif;
       display: flex;
       align-items: center;
@@ -22,29 +22,31 @@
       width: 100%;
       max-width: 440px;
       height: 94dvh;
-      max-height: 840px;
+      max-height: 850px;
       border-radius: 30px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      background: #1a2030;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      background: #171c2b;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
     }
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 16px;
+      padding: 10px 14px;
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      background: rgba(18, 22, 34, 0.9);
+      background: rgba(16, 20, 32, 0.94);
+      gap: 6px;
     }
-    .badges { display: flex; gap: 8px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .badge {
       background: rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
+      white-space: nowrap;
     }
     canvas#gameCanvas {
       width: 100%;
@@ -53,8 +55,8 @@
       touch-action: manipulation;
     }
     .panel {
-      background: #fff8f4;
-      padding: 12px 14px 14px;
+      background: linear-gradient(180deg, #fff9f6 0%, #ffeef4 100%);
+      padding: 11px 13px 13px;
       border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
     .order-strip {
@@ -63,14 +65,14 @@
       align-items: center;
       font-size: 12px;
       font-weight: 800;
-      color: #2c2540;
-      margin-bottom: 9px;
+      color: #2b233d;
+      margin-bottom: 8px;
     }
     .tubs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .tub {
       border: none;
@@ -80,7 +82,7 @@
       font-weight: 800;
       color: #1f2430;
       cursor: pointer;
-      box-shadow: inset 0 9px 0 rgba(255, 255, 255, 0.48), 0 5px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: inset 0 9px 0 rgba(255, 255, 255, 0.52), 0 5px 12px rgba(0, 0, 0, 0.14);
       transition: transform 0.1s ease;
     }
     .tub:active { transform: scale(0.95); }
@@ -101,7 +103,7 @@
     .btn-cam { background: #fde68a; color: #451a03; }
     .btn-serve { background: linear-gradient(135deg, #fb7185, #ec4899); color: #fff; }
     .status {
-      margin-top: 7px;
+      margin-top: 6px;
       min-height: 16px;
       text-align: center;
       font-size: 12px;
@@ -113,14 +115,15 @@
 <body>
   <div class="app">
     <div class="topbar">
-      <span>DONDURMA TEZGÂHI</span>
+      <span id="shopTitleEl">Sokak Tezgâhı</span>
       <div class="badges">
-        <span class="badge">Puan: <b id="scoreEl">0</b></span>
-        <span class="badge">Süre: <b id="timeEl">60</b>s</span>
+        <span class="badge">₺<b id="moneyEl">0</b></span>
+        <span class="badge">Sipariş: <b id="servedEl">0</b></span>
+        <span class="badge"><b id="timeEl">90</b>s</span>
       </div>
     </div>
 
-    <canvas id="gameCanvas" width="440" height="470"></canvas>
+    <canvas id="gameCanvas" width="440" height="475"></canvas>
 
     <div class="panel">
       <div class="order-strip">
@@ -139,36 +142,74 @@
 
   <script>
     const FLAVORS = [
-      { id: "vanilla", name: "Vanilya", top: "#fffbeb", shade: "#fde68a" },
+      { id: "vanilla", name: "Vanilya", top: "#fffdf5", shade: "#fde68a" },
       { id: "strawberry", name: "Çilek", top: "#ffe4e6", shade: "#fb7185" },
-      { id: "choco", name: "Çiko", top: "#a16207", shade: "#713f12" },
+      { id: "choco", name: "Çiko", top: "#a16207", shade: "#6b3a12" },
       { id: "pistachio", name: "Antep", top: "#ecfccb", shade: "#84cc16" },
       { id: "lemon", name: "Limon", top: "#fef9c3", shade: "#eab308" },
       { id: "berry", name: "Böğürtlen", top: "#f3e8ff", shade: "#9333ea" }
     ];
 
     const CUSTOMERS = [
-      { name: "Defne", skin: "#f7cfa9", hair: "#4b2c20", shirt: "#f472b6", pants: "#334155", hat: "#fb7185", mood: "happy" },
-      { name: "Kaan", skin: "#e8b992", hair: "#1f2937", shirt: "#38bdf8", pants: "#1e3a8a", hat: "#0284c7", mood: "cool" },
-      { name: "Selin", skin: "#fbd5b5", hair: "#9a3412", shirt: "#c084fc", pants: "#475569", hat: "#a855f7", mood: "joy" },
-      { name: "Emir", skin: "#c88d63", hair: "#111827", shirt: "#34d399", pants: "#1f2937", hat: "#059669", mood: "grin" },
-      { name: "Mira", skin: "#f5cba7", hair: "#78350f", shirt: "#fbbf24", pants: "#3f3f46", hat: "#d97706", mood: "joy" }
+      { name: "Defne", skin: "#f7cfa9", hair: "#4b2c20", shirt: "#f472b6", pants: "#334155", hat: "#fb7185" },
+      { name: "Kaan", skin: "#e8b992", hair: "#1f2937", shirt: "#38bdf8", pants: "#1e3a8a", hat: "#0284c7" },
+      { name: "Selin", skin: "#fbd5b5", hair: "#9a3412", shirt: "#c084fc", pants: "#475569", hat: "#a855f7" },
+      { name: "Emir", skin: "#c88d63", hair: "#111827", shirt: "#34d399", pants: "#1f2937", hat: "#059669" },
+      { name: "Mira", skin: "#f5cba7", hair: "#78350f", shirt: "#fbbf24", pants: "#3f3f46", hat: "#d97706" }
+    ];
+
+    const STAGES = [
+      { minMoney: 0, title: "Sokak Tezgâhı", bonus: 25 },
+      { minMoney: 120, title: "Köşe Dükkan", bonus: 35 },
+      { minMoney: 280, title: "Teras Kafe", bonus: 45 },
+      { minMoney: 500, title: "Dondurma Sarayı", bonus: 60 }
     ];
 
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
 
-    let score = 0, combo = 0, timeLeft = 60, running = true;
+    let money = Number(localStorage.getItem("ice_money") || 0);
+    let servedCount = Number(localStorage.getItem("ice_served") || 0);
+    let timeLeft = 90;
+    let running = true;
     let lastCustomerIdx = -1;
     let currentCustomer = null;
     let order = [], tray = [];
-    let camProgress = 0; // 0: sokak/müşteri, 1: tezgâh (müşteri arka planda görünür)
-    let targetCam = 0;
-    let customerX = -70;
-    let walking = true;
+    let camProgress = 0, targetCam = 0;
+    let customerX = -75, walking = true;
     let camTimer = null;
-    let reactionText = "";
-    let reactionTimer = 0;
+    let particles = [];
+    let bannerTimer = 0, bannerText = "";
+
+    function getStage() {
+      let current = STAGES[0];
+      for (const s of STAGES) if (money >= s.minMoney) current = s;
+      return current;
+    }
+
+    function syncHud() {
+      const st = getStage();
+      document.getElementById("shopTitleEl").textContent = st.title;
+      document.getElementById("moneyEl").textContent = money;
+      document.getElementById("servedEl").textContent = servedCount;
+      localStorage.setItem("ice_money", String(money));
+      localStorage.setItem("ice_served", String(servedCount));
+    }
+
+    function spawnParticles(x, y, color) {
+      for (let i = 0; i < 14; i++) {
+        const a = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+        const sp = 1.5 + Math.random() * 3.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 1.5,
+          r: 3 + Math.random() * 3,
+          color,
+          life: 45
+        });
+      }
+    }
 
     function pickCustomer() {
       let idx = Math.floor(Math.random() * CUSTOMERS.length);
@@ -188,7 +229,6 @@
       customerX = -75;
       walking = true;
       targetCam = 0;
-      reactionText = "";
     }
 
     function updateTrayUI() {
@@ -227,256 +267,254 @@
       if (!running) return;
       const ok = tray.length === order.length && tray.every((t, i) => t.id === order[i].id);
       const status = document.getElementById("statusEl");
+      const prevStage = getStage().title;
+
       if (ok) {
-        combo += 1;
-        const pts = 15 + (combo - 1) * 5;
-        score += pts;
-        document.getElementById("scoreEl").textContent = score;
-        reactionText = `Harika! +${pts}`;
-        reactionTimer = 90;
-        status.textContent = `Afiyet olsun! +${pts} puan.`;
+        const earned = getStage().bonus + order.length * 5;
+        money += earned;
+        servedCount += 1;
+        syncHud();
+        spawnParticles(canvas.width * 0.5, 250, "#fb7185");
+        spawnParticles(canvas.width * 0.5, 250, "#fde047");
+
+        const newStage = getStage().title;
+        if (newStage !== prevStage) {
+          bannerText = `Yeni Dükkan Açıldı: ${newStage}!`;
+          bannerTimer = 140;
+        }
+        status.textContent = `Servis tamam! +₺${earned} kazandın.`;
         tray = [];
         updateTrayUI();
-        setTimeout(spawnCustomer, 950);
+        setTimeout(spawnCustomer, 900);
       } else {
-        combo = 0;
-        reactionText = "Bu değil :/";
-        reactionTimer = 70;
-        status.textContent = "Siparişle eşleşmedi, tekrar dene.";
+        status.textContent = "Sipariş tutmadı, kapları kontrol et.";
       }
     };
 
-    function drawSkyAndTrees(t) {
-      const sky = ctx.createLinearGradient(0, 0, 0, 310);
-      sky.addColorStop(0, "#56b4f9");
-      sky.addColorStop(0.65, "#bfe7ff");
-      sky.addColorStop(1, "#fef6e4");
+    function drawWorld(t, stageIdx) {
+      const sky = ctx.createLinearGradient(0, 0, 0, 320);
+      sky.addColorStop(0, "#4ea8de");
+      sky.addColorStop(0.6, "#bde0fe");
+      sky.addColorStop(1, "#fff1e6");
       ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, canvas.width, 320);
+      ctx.fillRect(0, 0, canvas.width, 330);
 
-      // Güneş ve yumuşak hale
-      const sunGrad = ctx.createRadialGradient(365, 68, 6, 365, 68, 72);
-      sunGrad.addColorStop(0, "rgba(255,247,194,0.95)");
-      sunGrad.addColorStop(0.45, "rgba(253,224,71,0.35)");
-      sunGrad.addColorStop(1, "rgba(253,224,71,0)");
-      ctx.fillStyle = sunGrad;
+      // Güneş ışığı
+      const sun = ctx.createRadialGradient(372, 64, 5, 372, 64, 78);
+      sun.addColorStop(0, "rgba(255,250,205,0.98)");
+      sun.addColorStop(0.5, "rgba(253,224,71,0.32)");
+      sun.addColorStop(1, "rgba(253,224,71,0)");
+      ctx.fillStyle = sun;
       ctx.beginPath();
-      ctx.arc(365, 68, 72, 0, Math.PI * 2);
+      ctx.arc(372, 64, 78, 0, Math.PI * 2);
       ctx.fill();
 
       // Bulutlar
       [0, 1, 2].forEach(i => {
-        const cx = ((t * 14 + i * 170) % (canvas.width + 140)) - 70;
-        const cy = 58 + (i % 2) * 28;
-        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        const cx = ((t * 15 + i * 165) % (canvas.width + 140)) - 70;
+        const cy = 54 + (i % 2) * 26;
+        ctx.fillStyle = "rgba(255,255,255,0.86)";
         ctx.beginPath();
-        ctx.arc(cx, cy, 20, 0, Math.PI * 2);
-        ctx.arc(cx + 18, cy - 6, 24, 0, Math.PI * 2);
-        ctx.arc(cx + 38, cy, 18, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 19, 0, Math.PI * 2);
+        ctx.arc(cx + 18, cy - 5, 23, 0, Math.PI * 2);
+        ctx.arc(cx + 36, cy, 17, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // Uzak tepeler
-      ctx.fillStyle = "#88c9a1";
-      ctx.beginPath();
-      ctx.moveTo(0, 250);
-      ctx.quadraticCurveTo(110, 185, 230, 242);
-      ctx.quadraticCurveTo(350, 195, 440, 245);
-      ctx.lineTo(440, 320);
-      ctx.lineTo(0, 320);
-      ctx.fill();
+      // Dükkan genişlemesi: yan binalar ve tenteler
+      if (stageIdx >= 1) {
+        ctx.fillStyle = "#ffe5ec";
+        ctx.fillRect(14, 155, 92, 130);
+        ctx.fillStyle = "#fb6f92";
+        ctx.fillRect(10, 150, 100, 18);
+      }
+      if (stageIdx >= 2) {
+        ctx.fillStyle = "#e0fbfc";
+        ctx.fillRect(334, 145, 94, 140);
+        ctx.fillStyle = "#3d5a80";
+        ctx.fillRect(330, 140, 102, 18);
+      }
+      if (stageIdx >= 3) {
+        // Saray kubbesi ve ışık şeritleri
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath();
+        ctx.arc(220, 145, 58, Math.PI, 0);
+        ctx.fill();
+        for (let lx = 36; lx < 410; lx += 44) {
+          const glow = 0.55 + 0.45 * Math.sin(t * 5 + lx);
+          ctx.fillStyle = `rgba(255,243,176,${glow})`;
+          ctx.beginPath();
+          ctx.arc(lx, 188, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
-      // Katmanlı ağaçlar
-      const treePositions = [35, 118, 225, 325, 405];
-      treePositions.forEach((tx, idx) => {
-        const sway = Math.sin(t * 1.4 + idx) * 2.5;
-        const groundY = 286;
-
-        // Gövde
-        ctx.fillStyle = "#6d462b";
-        ctx.fillRect(tx - 6, groundY - 58, 12, 60);
-
-        // Yaprak kümeleri
-        const colors = ["#2d6a4f", "#40916c", "#52b788"];
-        colors.forEach((col, ci) => {
+      // Ağaçlar
+      [42, 128, 224, 318, 402].forEach((tx, idx) => {
+        const sway = Math.sin(t * 1.6 + idx) * 2.8;
+        ctx.fillStyle = "#6c452b";
+        ctx.fillRect(tx - 6, 228, 12, 60);
+        ["#2d6a4f", "#40916c", "#74c69d"].forEach((col, ci) => {
           ctx.fillStyle = col;
           ctx.beginPath();
-          ctx.arc(tx + sway * (ci * 0.4), groundY - 68 - ci * 14, 28 - ci * 4, 0, Math.PI * 2);
-          ctx.arc(tx - 16 + sway * 0.5, groundY - 56 - ci * 8, 20 - ci * 2, 0, Math.PI * 2);
-          ctx.arc(tx + 17 + sway * 0.5, groundY - 58 - ci * 8, 21 - ci * 2, 0, Math.PI * 2);
+          ctx.arc(tx + sway * (ci * 0.45), 218 - ci * 13, 27 - ci * 4, 0, Math.PI * 2);
           ctx.fill();
         });
       });
 
       // Kaldırım
-      const roadGrad = ctx.createLinearGradient(0, 280, 0, canvas.height);
-      roadGrad.addColorStop(0, "#d8dee9");
-      roadGrad.addColorStop(1, "#9aa5b1");
-      ctx.fillStyle = roadGrad;
-      ctx.fillRect(0, 280, canvas.width, canvas.height - 280);
+      const road = ctx.createLinearGradient(0, 282, 0, canvas.height);
+      road.addColorStop(0, "#e2e8f0");
+      road.addColorStop(1, "#94a3b8");
+      ctx.fillStyle = road;
+      ctx.fillRect(0, 282, canvas.width, canvas.height - 282);
     }
 
-    function drawCustomer(t, x, y, scale, isWalking) {
+    function drawCustomer(t, x, y, scale, alpha, isWalking) {
       const p = currentCustomer;
       if (!p) return;
-      const hop = isWalking ? Math.abs(Math.sin(t * 9)) * -10 : Math.sin(t * 2.6) * 2;
-      const stride = isWalking ? Math.sin(t * 9) * 14 : 0;
+      const hop = isWalking ? Math.abs(Math.sin(t * 9.5)) * -11 : Math.sin(t * 2.8) * 2.5;
+      const stride = isWalking ? Math.sin(t * 9.5) * 14 : 0;
 
       ctx.save();
+      ctx.globalAlpha = alpha;
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      // Zemin gölgesi
-      ctx.fillStyle = "rgba(15, 23, 42, 0.22)";
+      ctx.fillStyle = "rgba(15,23,42,0.2)";
       ctx.beginPath();
-      ctx.ellipse(0, 4, 34, 9, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 4, 32, 8, 0, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.translate(0, hop);
 
-      // Bacaklar
       ctx.lineCap = "round";
       ctx.strokeStyle = p.pants;
-      ctx.lineWidth = 13;
+      ctx.lineWidth = 12;
       ctx.beginPath();
-      ctx.moveTo(-10, -44);
+      ctx.moveTo(-10, -42);
       ctx.lineTo(-10 + stride, -4);
-      ctx.moveTo(10, -44);
+      ctx.moveTo(10, -42);
       ctx.lineTo(10 - stride, -4);
       ctx.stroke();
 
-      // Kollar
       ctx.strokeStyle = p.shirt;
-      ctx.lineWidth = 10;
+      ctx.lineWidth = 9;
       ctx.beginPath();
-      ctx.moveTo(-22, -88);
-      ctx.lineTo(-28 - stride * 0.6, -54);
-      ctx.moveTo(22, -88);
-      ctx.lineTo(28 + stride * 0.6, -54);
+      ctx.moveTo(-22, -84);
+      ctx.lineTo(-28 - stride * 0.5, -52);
+      ctx.moveTo(22, -84);
+      ctx.lineTo(28 + stride * 0.5, -52);
       ctx.stroke();
 
-      // Gövde
       ctx.fillStyle = p.shirt;
       ctx.beginPath();
-      ctx.roundRect(-24, -96, 48, 56, 16);
+      ctx.roundRect(-23, -92, 46, 54, 15);
       ctx.fill();
 
-      // Kafa
       ctx.fillStyle = p.skin;
       ctx.beginPath();
-      ctx.arc(0, -124, 26, 0, Math.PI * 2);
+      ctx.arc(0, -119, 25, 0, Math.PI * 2);
       ctx.fill();
 
-      // Saç
       ctx.fillStyle = p.hair;
       ctx.beginPath();
-      ctx.arc(0, -131, 26, Math.PI * 1.05, Math.PI * 1.95);
+      ctx.arc(0, -126, 25, Math.PI * 1.05, Math.PI * 1.95);
       ctx.fill();
 
-      // Şapka
       ctx.fillStyle = p.hat;
       ctx.beginPath();
-      ctx.roundRect(-22, -155, 44, 14, 7);
+      ctx.roundRect(-21, -149, 42, 13, 7);
       ctx.fill();
 
-      // Gözler (göz kırpma)
-      const blink = Math.sin(t * 1.1) > 0.97;
       ctx.fillStyle = "#1e293b";
-      if (blink) {
-        ctx.fillRect(-13, -125, 8, 2);
-        ctx.fillRect(5, -125, 8, 2);
-      } else {
-        ctx.beginPath();
-        ctx.arc(-9, -125, 3.5, 0, Math.PI * 2);
-        ctx.arc(9, -125, 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Gülümseme
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(0, -117, 8, 0.15 * Math.PI, 0.85 * Math.PI);
-      ctx.stroke();
-
-      // Konuşma / tepki balonu
-      const label = reactionTimer > 0 ? reactionText : `${p.name}: ${order.map(f => f.name).join(", ")}`;
-      ctx.font = "700 12px system-ui, sans-serif";
-      const tw = ctx.measureText(label).width + 20;
-      ctx.fillStyle = "rgba(255,255,255,0.95)";
-      ctx.beginPath();
-      ctx.roundRect(-tw / 2, -198, tw, 28, 14);
+      ctx.arc(-8.5, -120, 3.2, 0, Math.PI * 2);
+      ctx.arc(8.5, -120, 3.2, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#1f2430";
-      ctx.textAlign = "center";
-      ctx.fillText(label, 0, -180);
+
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, -112, 7.5, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
 
       ctx.restore();
     }
 
-    function drawCounter(cam) {
-      // Kamera tezgâha indikçe tezgâh yukarı kayar; müşteri üstte görünür kalır
-      const counterY = 470 - cam * 238;
+    function drawCounterWithRecessedTubs(cam, stageIdx) {
+      const y = 475 - cam * 246;
+      const palette = [
+        ["#fff5f7", "#9d174d"],
+        ["#fff1f2", "#be123c"],
+        ["#f0f9ff", "#0369a1"],
+        ["#fefce8", "#a16207"]
+      ][stageIdx];
 
       // Tezgâh gövdesi
-      const bodyGrad = ctx.createLinearGradient(0, counterY, 0, canvas.height);
-      bodyGrad.addColorStop(0, "#fff5f7");
-      bodyGrad.addColorStop(0.22, "#fbcfe8");
-      bodyGrad.addColorStop(1, "#9d174d");
-      ctx.fillStyle = bodyGrad;
+      const grad = ctx.createLinearGradient(0, y, 0, canvas.height);
+      grad.addColorStop(0, palette[0]);
+      grad.addColorStop(1, palette[1]);
+      ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.roundRect(14, counterY, canvas.width - 28, 260, 26);
+      ctx.roundRect(10, y, canvas.width - 20, 270, 28);
       ctx.fill();
 
-      // Üst mermer tezgâh
+      // Üst gömme mermer tabela
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.roundRect(8, counterY - 12, canvas.width - 16, 26, 12);
+      ctx.roundRect(6, y - 14, canvas.width - 12, 30, 14);
       ctx.fill();
 
-      // Tezgâh üstündeki 6 dondurma küveti
-      const startX = 26;
-      const gap = 66;
+      // 6 gömme dondurma kabı
       FLAVORS.forEach((f, i) => {
-        const tx = startX + (i % 3) * 132;
-        const ty = counterY + 26 + Math.floor(i / 3) * 62;
+        const tx = 22 + (i % 3) * 134;
+        const ty = y + 28 + Math.floor(i / 3) * 64;
         if (ty > canvas.height) return;
 
-        ctx.fillStyle = "#e2e8f0";
+        // Çelik gömme yuva
+        ctx.fillStyle = "#cbd5e1";
         ctx.beginPath();
-        ctx.roundRect(tx, ty, 118, 46, 12);
+        ctx.roundRect(tx - 3, ty - 3, 128, 52, 16);
         ctx.fill();
 
-        const scoopGrad = ctx.createRadialGradient(tx + 48, ty + 14, 4, tx + 59, ty + 23, 38);
-        scoopGrad.addColorStop(0, f.top);
-        scoopGrad.addColorStop(1, f.shade);
-        ctx.fillStyle = scoopGrad;
+        // İç gölge
+        ctx.fillStyle = "#475569";
         ctx.beginPath();
-        ctx.ellipse(tx + 59, ty + 22, 46, 16, 0, 0, Math.PI * 2);
+        ctx.roundRect(tx, ty, 122, 46, 14);
+        ctx.fill();
+
+        // Dondurma kütlesi
+        const g = ctx.createRadialGradient(tx + 46, ty + 14, 4, tx + 61, ty + 23, 42);
+        g.addColorStop(0, f.top);
+        g.addColorStop(1, f.shade);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(tx + 61, ty + 22, 52, 17, 0, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = "#1e293b";
-        ctx.font = "700 11px system-ui, sans-serif";
+        ctx.font = "800 11px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(f.name, tx + 59, ty + 42);
+        ctx.fillText(f.name, tx + 61, ty + 41);
       });
 
-      // Seçili külah önizlemesi
+      // Külah önizleme
       if (tray.length > 0) {
-        const cx = canvas.width - 68;
-        const cy = counterY - 26;
+        const cx = canvas.width - 62;
+        const cy = y - 24;
         ctx.fillStyle = "#d97706";
         ctx.beginPath();
-        ctx.moveTo(cx - 18, cy);
-        ctx.lineTo(cx + 18, cy);
-        ctx.lineTo(cx, cy + 34);
+        ctx.moveTo(cx - 16, cy);
+        ctx.lineTo(cx + 16, cy);
+        ctx.lineTo(cx, cy + 30);
         ctx.closePath();
         ctx.fill();
 
         tray.forEach((f, i) => {
           ctx.fillStyle = f.shade;
           ctx.beginPath();
-          ctx.arc(cx + (i - (tray.length - 1) / 2) * 13, cy - 8 - i * 4, 11, 0, Math.PI * 2);
+          ctx.arc(cx + (i - (tray.length - 1) / 2) * 12, cy - 8 - i * 4, 10, 0, Math.PI * 2);
           ctx.fill();
         });
       }
@@ -484,33 +522,67 @@
 
     function loop(now) {
       const t = now / 1000;
-      camProgress += (targetCam - camProgress) * 0.08;
+      const stageIdx = STAGES.findIndex((s, i) =>
+        money >= s.minMoney && (i === STAGES.length - 1 || money < STAGES[i + 1].minMoney)
+      );
+
+      camProgress += (targetCam - camProgress) * 0.085;
 
       if (walking) {
-        customerX += 2.3;
+        customerX += 2.4;
         if (customerX >= canvas.width * 0.5) {
           customerX = canvas.width * 0.5;
           walking = false;
+          // Müşteri siparişi isteyince kamera tezgâha döner
           camTimer = setTimeout(() => {
             targetCam = 1;
-          }, 1500);
+          }, 1150);
         }
       }
-      if (reactionTimer > 0) reactionTimer -= 1;
 
-      drawSkyAndTrees(t);
+      drawWorld(t, stageIdx);
 
-      // Tezgâha dönünce müşteri kaybolmaz; üst-arka planda küçülerek durur
-      const custY = 335 - camProgress * 115;
-      const custScale = 1 - camProgress * 0.28;
-      drawCustomer(t, customerX, custY, custScale, walking);
+      // Tezgâha dönünce müşteri hafifçe (yarı saydam) görünür kalır
+      const custY = 335 - camProgress * 122;
+      const custScale = 1 - camProgress * 0.3;
+      const custAlpha = 1 - camProgress * 0.58;
+      drawCustomer(t, customerX, custY, custScale, custAlpha, walking);
 
-      drawCounter(camProgress);
+      drawCounterWithRecessedTubs(camProgress, stageIdx);
+
+      // Partiküller
+      particles = particles.filter(pt => pt.life > 0);
+      particles.forEach(pt => {
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.12;
+        pt.life -= 1;
+        ctx.globalAlpha = Math.max(0, pt.life / 45);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      if (bannerTimer > 0) {
+        bannerTimer -= 1;
+        ctx.fillStyle = "rgba(17,24,39,0.88)";
+        ctx.beginPath();
+        ctx.roundRect(46, 20, canvas.width - 92, 36, 18);
+        ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.font = "800 13px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(bannerText, canvas.width * 0.5, 43);
+      }
+
       requestAnimationFrame(loop);
     }
 
     initTubs();
     updateTrayUI();
+    syncHud();
     spawnCustomer();
     requestAnimationFrame(loop);
 
@@ -520,16 +592,14 @@
       document.getElementById("timeEl").textContent = Math.max(0, timeLeft);
       if (timeLeft <= 0) {
         running = false;
-        document.getElementById("statusEl").textContent = `Süre bitti! Toplam puan: ${score}`;
+        document.getElementById("statusEl").textContent = `Süre bitti! Toplam: ₺${money}`;
       }
     }, 1000);
   </script>
 </body>
 </html>
-
-
-            
+ 
+          
+    
       
-      
-
-                    i
+        
