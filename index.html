@@ -1,1 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff6b8b" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Dondurma Oyunu</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #ffe5ec 0%, #fff6f8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #2b2d42;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(255, 107, 139, 0.18);
+      text-align: center;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #ff4d6d; }
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin: 12px 0 16px;
+      font-size: 15px;
+    }
+    .stage {
+      height: 220px;
+      border-radius: 18px;
+      background: #fff0f3;
+      border: 2px dashed #ffccd5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      padding: 12px;
+    }
+    .order { font-size: 14px; color: #590d22; margin-bottom: 10px; font-weight: 600; }
+    .cup { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; }
+    .scoop {
+      width: 74px;
+      height: 36px;
+      border-radius: 999px;
+      border: 2px solid rgba(0,0,0,0.08);
+    }
+    .cone {
+      width: 0; height: 0;
+      border-left: 44px solid transparent;
+      border-right: 44px solid transparent;
+      border-top: 72px solid #e09f5a;
+      margin-top: 2px;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .serve { background: #06d6a0; }
+    .clear { background: #8d99ae; }
+    .status { min-height: 22px; margin-top: 12px; font-weight: 700; font-size: 14px; color: #c9184a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Dondurma Tezgahı</h1>
+    <div class="hud">
+      <span>Puan: <span id="score">0</span></span>
+      <span>Süre: <span id="time">45</span>s</span>
+    </div>
+    <div class="stage">
+      <div class="order" id="orderText">Sipariş hazırlanıyor...</div>
+      <div class="cup" id="cup">
+        <div class="cone"></div>
+      </div>
+    </div>
+    <div class="buttons" id="flavors"></div>
+    <div class="actions">
+      <button class="clear" id="clearBtn">Temizle</button>
+      <button class="serve" id="serveBtn">Servis Et</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const FLAVORS = [
+      { id: "vanilya", name: "Vanilya", color: "#fff3b0" },
+      { id: "cilek", name: "Çilek", color: "#ff758f" },
+      { id: "cikolata", name: "Çikolata", color: "#7f4f24" },
+      { id: "antep", name: "Antep", color: "#9ef01a" },
+      { id: "limon", name: "Limon", color: "#ffe66d" },
+      { id: "yaban", name: "Böğürtlen", color: "#9b5de5" }
+    ];
+
+    let score = 0;
+    let timeLeft = 45;
+    let target = [];
+    let stack = [];
+    let timer = null;
+
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+    const orderEl = document.getElementById("orderText");
+    const cupEl = document.getElementById("cup");
+    const flavorsEl = document.getElementById("flavors");
+    const statusEl = document.getElementById("status");
+
+    function newOrder() {
+      const count = 2 + Math.floor(Math.random() * 2);
+      target = Array.from({ length: count }, () => FLAVORS[Math.floor(Math.random() * FLAVORS.length)]);
+      orderEl.textContent = "Sipariş: " + target.map(f => f.name).join(" + ");
+    }
+
+    function renderCup() {
+      cupEl.innerHTML = '<div class="cone"></div>';
+      stack.forEach(f => {
+        const div = document.createElement("div");
+        div.className = "scoop";
+        div.style.background = f.color;
+        cupEl.appendChild(div);
+      });
+    }
+
+    function initButtons() {
+      flavorsEl.innerHTML = "";
+      FLAVORS.forEach(f => {
+        const btn = document.createElement("button");
+        btn.textContent = f.name;
+        btn.style.background = f.color;
+        btn.style.color = "#1d3557";
+        btn.onclick = () => {
+          if (timeLeft <= 0 || stack.length >= 4) return;
+          stack.push(f);
+          renderCup();
+          statusEl.textContent = "";
+        };
+        flavorsEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById("clearBtn").onclick = () => {
+      stack = [];
+      renderCup();
+      statusEl.textContent = "Külah temizlendi.";
+    };
+
+    document.getElementById("serveBtn").onclick = () => {
+      if (timeLeft <= 0) {
+        score = 0;
+        timeLeft = 45;
+        stack = [];
+        scoreEl.textContent = score;
+        timeEl.textContent = timeLeft;
+        statusEl.textContent = "Yeni tur başladı!";
+        newOrder();
+        renderCup();
+        startTimer();
+        return;
+      }
+      const ok =
+        stack.length === target.length &&
+        stack.every((item, idx) => item.id === target[idx].id);
+
+      if (ok) {
+        score += 10;
+        scoreEl.textContent = score;
+        statusEl.textContent = "Harika! +10 puan";
+        stack = [];
+        renderCup();
+        newOrder();
+      } else {
+        statusEl.textContent = "Sipariş uyuşmadı, tekrar dene.";
+      }
+    };
+
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft -= 1;
+        timeEl.textContent = Math.max(0, timeLeft);
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          statusEl.textContent = "Süre bitti! Tekrar oynamak için Servis Et'e bas.";
+        }
+      }, 1000);
+    }
+
+    initButtons();
+    newOrder();
+    renderCup();
+    startTimer();
+  </script>
+</body>
+</html>
 
