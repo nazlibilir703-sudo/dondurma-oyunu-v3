@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
@@ -49,8 +49,6 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-
-    /* Tezgaha dönünce de müşteri görünür kalsın */
     .mini-customer-bar {
       display: flex;
       align-items: center;
@@ -76,7 +74,6 @@
       color: #3a2335;
       line-height: 1.25;
     }
-
     .camera-viewport {
       position: relative;
       flex: 1;
@@ -94,8 +91,6 @@
     .camera-track.to-counter {
       transform: translateY(-50%);
     }
-
-    /* SAHNE 1: MÜŞTERİ + AĞAÇLAR */
     .scene-customer {
       position: relative;
       width: 100%;
@@ -267,9 +262,367 @@
       width: 62px;
       height: 52px;
       border-radius: 18px 18px 12px 12px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 
- 
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+    .legs {
+      display: flex;
+      gap: 10px;
+      margin-top: -3px;
+    }
+    .leg {
+      width: 16px;
+      height: 38px;
+      border-radius: 10px;
+      transform-origin: top center;
+    }
+    .walking .leg.left { animation: legL 0.42s ease-in-out infinite alternate; }
+    .walking .leg.right { animation: legR 0.42s ease-in-out infinite alternate; }
+    @keyframes swingL { from { transform: rotate(-28deg); } to { transform: rotate(26deg); } }
+    @keyframes swingR { from { transform: rotate(26deg); } to { transform: rotate(-28deg); } }
+    @keyframes legL { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+    @keyframes legR { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+    .cam-btn {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      background: rgba(30, 36, 54, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+    }
+    .scene-counter {
+      position: relative;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, #fff1f5 0%, #ffe8d6 60%, #f5d0c5 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px 14px 16px;
+    }
+    .counter-box {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 14px 32px rgba(90, 48, 72, 0.14);
+    }
+    .counter-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #3f3d56;
+    }
+    .tubs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tub {
+      border: none;
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1f2430;
+      cursor: pointer;
+      box-shadow: inset 0 10px 0 rgba(255, 255, 255, 0.45), 0 6px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.12s ease;
+    }
+    .tub:active { transform: scale(0.96); }
+    .tray-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff8f8;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      min-height: 70px;
+      box-shadow: inset 0 2px 8px rgba(255, 93, 143, 0.1);
+    }
+    .cup-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cone {
+      width: 0; height: 0;
+      border-left: 19px solid transparent;
+      border-right: 19px solid transparent;
+      border-top: 34px solid #e09f5a;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+    }
+    .scoops-row { display: flex; gap: 6px; align-items: center; }
+    .scoop-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.14), 0 4px 8px rgba(0, 0, 0, 0.12);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      gap: 8px;
+    }
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 11px 8px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    }
+    .btn-clear { background: #e2e8f0; color: #1e293b; }
+    .btn-back { background: #fde68a; color: #451a03; }
+    .btn-serve { background: linear-gradient(135deg, #34d399, #10b981); color: #fff; }
+    .msg {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      min-height: 16px;
+      text-align: center;
+      color: #be185d;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame">
+    <div class="hud">
+      <span>DONDURMA TEZGÂHI</span>
+      <div class="hud-group">
+        <span class="pill">Puan: <b id="score">0</b></span>
+        <span class="pill">Süre: <b id="time">60</b>s</span>
+      </div>
+    </div>
+
+    <div class="mini-customer-bar">
+      <div class="mini-face" id="miniFace">😊</div>
+      <div class="mini-order" id="miniOrder">Müşteri yolda...</div>
+    </div>
+
+    <div class="camera-viewport">
+      <div class="camera-track" id="cameraTrack">
+        <div class="scene-customer">
+          <div class="sun"></div>
+          <div class="speech" id="speech">Müşteri geliyor...</div>
+          <div class="trees">
+            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
+            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
+            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
+            <div class="tree"><div class="tree-crown"></div><div class="tree-trunk"></div></div>
+          </div>
+          <div class="sidewalk"></div>
+          <div class="customer walking" id="customer">
+            <div class="char-body">
+              <div class="hat" id="hat"></div>
+              <div class="head" id="head">
+                <div class="hair" id="hair"></div>
+                <div class="eyes"></div>
+                <div class="smile"></div>
+              </div>
+              <div class="torso-row">
+                <div class="arm left" id="armL"></div>
+                <div class="torso" id="torso"></div>
+                <div class="arm right" id="armR"></div>
+              </div>
+              <div class="legs">
+                <div class="leg left" id="legL"></div>
+                <div class="leg right" id="legR"></div>
+              </div>
+            </div>
+          </div>
+          <button class="cam-btn" id="toCounterBtn">Tezgâha Dön ↓</button>
+        </div>
+
+        <div class="scene-counter">
+          <div class="counter-box">
+            <div class="counter-top-row">
+              <span id="orderLabel">Sipariş: -</span>
+              <span id="comboLabel">0x</span>
+            </div>
+
+            <div class="tubs" id="tubs"></div>
+
+            <div class="tray-area">
+              <div class="cup-preview">
+                <div class="cone"></div>
+                <div class="scoops-row" id="scoopsRow"></div>
+              </div>
+              <small id="countLabel">0/3 top</small>
+            </div>
+
+            <div class="controls">
+              <button class="btn btn-clear" id="clearBtn">Temizle</button>
+              <button class="btn btn-back" id="backBtn">Müşteri ↑</button>
+              <button class="btn btn-serve" id="serveBtn">Servis Et</button>
+            </div>
+            <div class="msg" id="msg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FLAVORS = [
+      { id: "vanilla", name: "Vanilya", color: "#fef08a" },
+      { id: "strawberry", name: "Çilek", color: "#fda4af" },
+      { id: "choco", name: "Çiko", color: "#b07d62" },
+      { id: "pistachio", name: "Antep", color: "#a3e635" },
+      { id: "lemon", name: "Limon", color: "#fde047" },
+      { id: "berry", name: "Böğürtlen", color: "#c084fc" }
+    ];
+
+    const PROFILES = [
+      { name: "Defne", emoji: "😄", skin: "#fed7aa", hair: "#451a03", shirt: "#fb7185", pants: "#334155", hat: "#f43f5e" },
+      { name: "Kaan", emoji: "😎", skin: "#f5cba7", hair: "#1e293b", shirt: "#38bdf8", pants: "#1e3a8a", hat: "#0284c7" },
+      { name: "Selin", emoji: "🥰", skin: "#fde68a", hair: "#92400e", shirt: "#c084fc", pants: "#475569", hat: "#a855f7" },
+      { name: "Emir", emoji: "🤩", skin: "#d6a37a", hair: "#0f172a", shirt: "#34d399", pants: "#1f2937", hat: "#059669" },
+      { name: "Mira", emoji: "😋", skin: "#fed7aa", hair: "#b45309", shirt: "#fbbf24", pants: "#374151", hat: "#d97706" },
+      { name: "Arda", emoji: "😁", skin: "#e0ac69", hair: "#27272a", shirt: "#60a5fa", pants: "#1e293b", hat: "#2563eb" }
+    ];
+
+    let score = 0, combo = 0, timeLeft = 60, running = true;
+    let order = [], picked = [], cameraTimer = null, lastProfileIdx = -1;
+
+    const track = document.getElementById("cameraTrack");
+    const customer = document.getElementById("customer");
+    const speech = document.getElementById("speech");
+
+    function nextProfile() {
+      let idx = Math.floor(Math.random() * PROFILES.length);
+      if (idx === lastProfileIdx) idx = (idx + 1) % PROFILES.length;
+      lastProfileIdx = idx;
+      const p = PROFILES[idx];
+
+      document.getElementById("head").style.background = p.skin;
+      document.getElementById("hair").style.background = p.hair;
+      document.getElementById("torso").style.background = p.shirt;
+      document.getElementById("armL").style.background = p.shirt;
+      document.getElementById("armR").style.background = p.shirt;
+      document.getElementById("legL").style.background = p.pants;
+      document.getElementById("legR").style.background = p.pants;
+      document.getElementById("hat").style.background = p.hat;
+
+      const miniFace = document.getElementById("miniFace");
+      miniFace.textContent = p.emoji;
+      miniFace.style.background = p.shirt;
+      return p;
+    }
+
+    function pickOrder() {
+      const p = nextProfile();
+      const n = 2 + Math.floor(Math.random() * 2);
+      order = Array.from({ length: n }, () => FLAVORS[Math.floor(Math.random() * FLAVORS.length)]);
+      const text = order.map(f => f.name).join(" + ");
+      document.getElementById("orderLabel").textContent = `${p.name}: ${text}`;
+      document.getElementById("miniOrder").textContent = `${p.name} bekliyor: ${text}`;
+      speech.textContent = `${p.name}: ${text} alabilir miyim?`;
+    }
+
+    function spawnCustomer() {
+      clearTimeout(cameraTimer);
+      pickOrder();
+      track.classList.remove("to-counter");
+      customer.style.transition = "none";
+      customer.classList.remove("arrived");
+      customer.classList.add("walking");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          customer.style.transition = "left 1.75s cubic-bezier(0.25, 0.85, 0.35, 1)";
+          customer.classList.add("arrived");
+        });
+      });
+      setTimeout(() => {
+        customer.classList.remove("walking");
+        cameraTimer = setTimeout(() => {
+          track.classList.add("to-counter");
+        }, 1450);
+      }, 1800);
+    }
+
+    function renderPicked() {
+      const row = document.getElementById("scoopsRow");
+      row.innerHTML = picked.map(f => `<div class="scoop-dot" style="background:${f.color}"></div>`).join("");
+      document.getElementById("countLabel").textContent = `${picked.length}/3 top`;
+    }
+
+    function initTubs() {
+      const tubs = document.getElementById("tubs");
+      tubs.innerHTML = "";
+      FLAVORS.forEach(f => {
+        const div = document.createElement("div");
+        div.className = "tub";
+        div.style.background = f.color;
+        div.textContent = f.name;
+        div.onclick = () => {
+          if (!running || picked.length >= 3) return;
+          picked.push(f);
+          renderPicked();
+          document.getElementById("msg").textContent = "";
+        };
+        tubs.appendChild(div);
+      });
+    }
+
+    document.getElementById("toCounterBtn").onclick = () => track.classList.add("to-counter");
+    document.getElementById("backBtn").onclick = () => track.classList.remove("to-counter");
+
+    document.getElementById("clearBtn").onclick = () => {
+      picked = [];
+      renderPicked();
+      document.getElementById("msg").textContent = "Temizlendi.";
+    };
+
+    document.getElementById("serveBtn").onclick = () => {
+      if (!running) return;
+      const ok = picked.length === order.length && picked.every((p, i) => p.id === order[i].id);
+      const msg = document.getElementById("msg");
+      if (ok) {
+        combo += 1;
+        const pts = 15 + (combo - 1) * 5;
+        score += pts;
+        document.getElementById("score").textContent = score;
+        document.getElementById("comboLabel").textContent = `${combo}x`;
+        msg.textContent = `Harika! +${pts} puan. Yeni müşteri geliyor...`;
+        picked = [];
+        renderPicked();
+        setTimeout(spawnCustomer, 650);
+      } else {
+        combo = 0;
+        document.getElementById("comboLabel").textContent = "0x";
+        msg.textContent = "Sipariş tutmadı, tekrar dene.";
+      }
+    };
+
+    initTubs();
+    renderPicked();
+    spawnCustomer();
+
+    setInterval(() => {
+      if (!running) return;
+      timeLeft -= 1;
+      document.getElementById("time").textContent = Math.max(0, timeLeft);
+      if (timeLeft <= 0) {
+        running = false;
+        document.getElementById("msg").textContent = `Süre bitti! Puan: ${score}`;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
+
+
       
-      
-          
-                
