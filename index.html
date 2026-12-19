@@ -3,216 +3,463 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ff6b8b" />
+  <meta name="theme-color" content="#ff5d8f" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Dondurma Oyunu</title>
+  <title>Dondurma Tezgâhı Pro</title>
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg1: #fff0f5;
+      --bg2: #ffe3ec;
+      --panel: #ffffff;
+      --ink: #22223b;
+      --accent: #ff4d6d;
+      --ok: #06d6a0;
+      --warn: #ef476f;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, #ffe5ec 0%, #fff6f8 100%);
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      color: var(--ink);
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      padding: 16px;
-      color: #2b2d42;
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(255, 107, 139, 0.18);
-      text-align: center;
-    }
-    h1 { margin: 0 0 6px; font-size: 24px; color: #ff4d6d; }
-    .hud {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      margin: 12px 0 16px;
-      font-size: 15px;
-    }
-    .stage {
-      height: 220px;
-      border-radius: 18px;
-      background: #fff0f3;
-      border: 2px dashed #ffccd5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
       padding: 12px;
     }
-    .order { font-size: 14px; color: #590d22; margin-bottom: 10px; font-weight: 600; }
-    .cup { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; }
-    .scoop {
-      width: 74px;
-      height: 36px;
-      border-radius: 999px;
-      border: 2px solid rgba(0,0,0,0.08);
+    .app {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(255, 77, 109, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .cone {
-      width: 0; height: 0;
-      border-left: 44px solid transparent;
-      border-right: 44px solid transparent;
-      border-top: 72px solid #e09f5a;
-      margin-top: 2px;
-    }
-    .buttons {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
     }
+    .title { font-size: 20px; font-weight: 800; color: var(--accent); margin: 0; }
+    .badges { display: flex; gap: 6px; font-size: 13px; font-weight: 700; }
+    .badge {
+      background: #fff0f3;
+      border: 1px solid #ffccd5;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .customer-box {
+      background: #f8f9fa;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #eceef2;
+    }
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #ffe5ec;
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .order-meta { flex: 1; }
+    .customer-name { font-size: 13px; font-weight: 800; color: #590d22; }
+    .order-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #dee2e6;
+    }
+    .stage {
+      position: relative;
+      height: 235px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #e0fbfc 0%, #fff8f0 65%, #f3d5b5 100%);
+      border: 2px solid #ffd6e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 18px;
+      overflow: hidden;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      margin-bottom: -6px;
+      z-index: 2;
+    }
+    .scoop {
+      width: 84px;
+      height: 44px;
+      border-radius: 50% 50% 42% 42%;
+      position: relative;
+      margin-bottom: -12px;
+      box-shadow: inset -6px -6px 12px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
+      transition: transform 0.14s ease;
+    }
+    .scoop::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 16px;
+      width: 18px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.45);
+      transform: rotate(-18deg);
+    }
+    .sauce-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0.88;
+    }
+    .topping-tag {
+      position: absolute;
+      top: -10px;
+      font-size: 18px;
+      z-index: 3;
+    }
+    .base-cone {
+      width: 0;
+      height: 0;
+      border-left: 48px solid transparent;
+      border-right: 48px solid transparent;
+      border-top: 84px solid #d48c46;
+      filter: drop-shadow(0 6px 6px rgba(0,0,0,0.14));
+      z-index: 1;
+    }
+    .base-cup {
+      width: 96px;
+      height: 62px;
+      background: linear-gradient(180deg, #ffffff 0%, #e9ecef 100%);
+      border: 3px solid #ff758f;
+      border-radius: 8px 8px 34px 34px;
+      z-index: 1;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #6c757d;
+      margin-bottom: 4px;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
     button {
       border: none;
-      border-radius: 14px;
-      padding: 12px 8px;
-      font-weight: 700;
-      font-size: 14px;
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
-      color: #fff;
+      transition: transform 0.08s ease, opacity 0.15s ease;
     }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .serve { background: #06d6a0; }
-    .clear { background: #8d99ae; }
-    .status { min-height: 22px; margin-top: 12px; font-weight: 700; font-size: 14px; color: #c9184a; }
+    button:active { transform: scale(0.96); }
+    .btn-base { background: #ffe5ec; color: #590d22; border: 1px solid #ffb3c6; }
+    .btn-base.active { background: #ff4d6d; color: #fff; border-color: #ff4d6d; }
+    .btn-flavor { color: #1d3557; border: 1px solid rgba(0,0,0,0.08); }
+    .btn-extra { background: #f1f3f5; color: #212529; border: 1px solid #dee2e6; }
+    .btn-extra.active { background: #2b2d42; color: #fff; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-top: 4px; }
+    .btn-clear { background: #adb5bd; color: #fff; }
+    .btn-restart { background: #3a86ff; color: #fff; }
+    .btn-serve { background: var(--ok); color: #073b4c; font-size: 14px; }
+    .feedback {
+      min-height: 22px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .ok { color: #059669; }
+    .err { color: var(--warn); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Dondurma Tezgahı</h1>
-    <div class="hud">
-      <span>Puan: <span id="score">0</span></span>
-      <span>Süre: <span id="time">45</span>s</span>
-    </div>
-    <div class="stage">
-      <div class="order" id="orderText">Sipariş hazırlanıyor...</div>
-      <div class="cup" id="cup">
-        <div class="cone"></div>
+  <div class="app">
+    <div class="top">
+      <h1 class="title">Dondurma Tezgâhı</h1>
+      <div class="badges">
+        <div class="badge">Puan: <span id="score">0</span></div>
+        <div class="badge">Kombo: <span id="combo">0</span>x</div>
+        <div class="badge"><span id="time">60</span>s</div>
       </div>
     </div>
-    <div class="buttons" id="flavors"></div>
-    <div class="actions">
-      <button class="clear" id="clearBtn">Temizle</button>
-      <button class="serve" id="serveBtn">Servis Et</button>
+
+    <div class="customer-box">
+      <div class="avatar" id="avatar">🧒</div>
+      <div class="order-meta">
+        <div class="customer-name" id="customerName">Müşteri #1</div>
+        <div class="order-chips" id="orderChips"></div>
+      </div>
     </div>
-    <div class="status" id="status"></div>
+
+    <div class="stage">
+      <div class="stack" id="stack"></div>
+      <div id="baseVisual" class="base-cone"></div>
+    </div>
+
+    <div>
+      <div class="section-label">Külah / Bardak</div>
+      <div class="grid-2">
+        <button class="btn-base active" data-base="cone">Külah</button>
+        <button class="btn-base" data-base="cup">Bardak</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Dondurma Topları (En fazla 3)</div>
+      <div class="grid-3" id="flavorButtons"></div>
+    </div>
+
+    <div>
+      <div class="section-label">Sos & Süs</div>
+      <div class="grid-3" id="extraButtons"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-clear" id="clearBtn">Temizle</button>
+      <button class="btn-restart" id="restartBtn">Sıfırla</button>
+      <button class="btn-serve" id="serveBtn">Servis Et</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
   </div>
 
   <script>
-    const FLAVORS = [
-      { id: "vanilya", name: "Vanilya", color: "#fff3b0" },
-      { id: "cilek", name: "Çilek", color: "#ff758f" },
-      { id: "cikolata", name: "Çikolata", color: "#7f4f24" },
-      { id: "antep", name: "Antep", color: "#9ef01a" },
-      { id: "limon", name: "Limon", color: "#ffe66d" },
-      { id: "yaban", name: "Böğürtlen", color: "#9b5de5" }
+    const CUSTOMERS = [
+      { name: "Efe", avatar: "🧒" },
+      { name: "Zeynep", avatar: "👧" },
+      { name: "Mert", avatar: "🧑" },
+      { name: "Elif", avatar: "👩" },
+      { name: "Kaan", avatar: "🧔" }
     ];
 
-    let score = 0;
-    let timeLeft = 45;
-    let target = [];
-    let stack = [];
-    let timer = null;
+    const FLAVORS = [
+      { id: "vanilla", name: "Vanilya", color: "#fff3b0" },
+      { id: "strawberry", name: "Çilek", color: "#ff758f" },
+      { id: "choco", name: "Çikolata", color: "#7f4f24" },
+      { id: "pistachio", name: "Antep", color: "#9ef01a" },
+      { id: "lemon", name: "Limon", color: "#ffe66d" },
+      { id: "berry", name: "Böğürtlen", color: "#9b5de5" }
+    ];
 
-    const scoreEl = document.getElementById("score");
-    const timeEl = document.getElementById("time");
-    const orderEl = document.getElementById("orderText");
-    const cupEl = document.getElementById("cup");
-    const flavorsEl = document.getElementById("flavors");
-    const statusEl = document.getElementById("status");
+    const EXTRAS = [
+      { id: "choco_sauce", name: "Çiko Sos", sauce: "linear-gradient(180deg, rgba(67,40,24,0.72), transparent)" },
+      { id: "caramel", name: "Karamel", sauce: "linear-gradient(180deg, rgba(202,103,2,0.65), transparent)" },
+      { id: "cherry", name: "Kiraz", topping: "🍒" }
+    ];
 
-    function newOrder() {
+    let state = {
+      score: 0,
+      combo: 0,
+      time: 60,
+      base: "cone",
+      scoops: [],
+      extras: [],
+      order: null,
+      running: true
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let audioCtx = null;
+
+    function beep(freq = 520, duration = 0.08) {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (_) {}
+    }
+
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function createOrder() {
+      const cust = pick(CUSTOMERS);
+      const base = pick(["cone", "cup"]);
       const count = 2 + Math.floor(Math.random() * 2);
-      target = Array.from({ length: count }, () => FLAVORS[Math.floor(Math.random() * FLAVORS.length)]);
-      orderEl.textContent = "Sipariş: " + target.map(f => f.name).join(" + ");
+      const scoops = Array.from({ length: count }, () => pick(FLAVORS).id);
+      const extra = Math.random() < 0.65 ? pick(EXTRAS).id : null;
+      state.order = { cust, base, scoops, extra };
+      renderOrder();
     }
 
-    function renderCup() {
-      cupEl.innerHTML = '<div class="cone"></div>';
-      stack.forEach(f => {
-        const div = document.createElement("div");
-        div.className = "scoop";
-        div.style.background = f.color;
-        cupEl.appendChild(div);
+    function renderOrder() {
+      const { cust, base, scoops, extra } = state.order;
+      $("avatar").textContent = cust.avatar;
+      $("customerName").textContent = `${cust.name} istiyor:`;
+      const chips = [
+        base === "cone" ? "Külah" : "Bardak",
+        ...scoops.map(id => FLAVORS.find(f => f.id === id).name)
+      ];
+      if (extra) chips.push(EXTRAS.find(e => e.id === extra).name);
+      $("orderChips").innerHTML = chips.map(c => `<span class="chip">${c}</span>`).join("");
+    }
+
+    function renderStage() {
+      const baseEl = $("baseVisual");
+      baseEl.className = state.base === "cone" ? "base-cone" : "base-cup";
+
+      document.querySelectorAll(".btn-base").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.base === state.base);
       });
+
+      document.querySelectorAll(".btn-extra").forEach(btn => {
+        btn.classList.toggle("active", state.extras.includes(btn.dataset.extra));
+      });
+
+      const activeSauce = EXTRAS.find(e => state.extras.includes(e.id) && e.sauce);
+      const activeTopping = EXTRAS.find(e => state.extras.includes(e.id) && e.topping);
+
+      $("stack").innerHTML = state.scoops.map((id, idx) => {
+        const f = FLAVORS.find(x => x.id === id);
+        const isTop = idx === state.scoops.length - 1;
+        return `
+          <div class="scoop" style="background:${f.color}">
+            ${isTop && activeSauce ? `<div class="sauce-layer" style="background:${activeSauce.sauce}"></div>` : ""}
+            ${isTop && activeTopping ? `<div class="topping-tag">${activeTopping.topping}</div>` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
-    function initButtons() {
-      flavorsEl.innerHTML = "";
-      FLAVORS.forEach(f => {
-        const btn = document.createElement("button");
-        btn.textContent = f.name;
-        btn.style.background = f.color;
-        btn.style.color = "#1d3557";
+    function setFeedback(msg, ok) {
+      const el = $("feedback");
+      el.textContent = msg;
+      el.className = `feedback ${ok ? "ok" : "err"}`;
+    }
+
+    function initControls() {
+      document.querySelectorAll(".btn-base").forEach(btn => {
         btn.onclick = () => {
-          if (timeLeft <= 0 || stack.length >= 4) return;
-          stack.push(f);
-          renderCup();
-          statusEl.textContent = "";
+          if (!state.running) return;
+          state.base = btn.dataset.base;
+          beep(440, 0.05);
+          renderStage();
         };
-        flavorsEl.appendChild(btn);
       });
-    }
 
-    document.getElementById("clearBtn").onclick = () => {
-      stack = [];
-      renderCup();
-      statusEl.textContent = "Külah temizlendi.";
-    };
+      $("flavorButtons").innerHTML = FLAVORS.map(f =>
+        `<button class="btn-flavor" data-flavor="${f.id}" style="background:${f.color}">${f.name}</button>`
+      ).join("");
 
-    document.getElementById("serveBtn").onclick = () => {
-      if (timeLeft <= 0) {
-        score = 0;
-        timeLeft = 45;
-        stack = [];
-        scoreEl.textContent = score;
-        timeEl.textContent = timeLeft;
-        statusEl.textContent = "Yeni tur başladı!";
-        newOrder();
-        renderCup();
-        startTimer();
-        return;
-      }
-      const ok =
-        stack.length === target.length &&
-        stack.every((item, idx) => item.id === target[idx].id);
+      document.querySelectorAll(".btn-flavor").forEach(btn => {
+        btn.onclick = () => {
+          if (!state.running) return;
+          if (state.scoops.length >= 3) {
+            setFeedback("En fazla 3 top ekleyebilirsin.", false);
+            return;
+          }
+          state.scoops.push(btn.dataset.flavor);
+          beep(560, 0.06);
+          setFeedback("", true);
+          renderStage();
+        };
+      });
 
-      if (ok) {
-        score += 10;
-        scoreEl.textContent = score;
-        statusEl.textContent = "Harika! +10 puan";
-        stack = [];
-        renderCup();
-        newOrder();
-      } else {
-        statusEl.textContent = "Sipariş uyuşmadı, tekrar dene.";
-      }
-    };
+      $("extraButtons").innerHTML = EXTRAS.map(e =>
+        `<button class="btn-extra" data-extra="${e.id}">${e.name}</button>`
+      ).join("");
 
-    function startTimer() {
-      clearInterval(timer);
-      timer = setInterval(() => {
-        timeLeft -= 1;
-        timeEl.textContent = Math.max(0, timeLeft);
-        if (timeLeft <= 0) {
-          clearInterval(timer);
-          statusEl.textContent = "Süre bitti! Tekrar oynamak için Servis Et'e bas.";
+      document.querySelectorAll(".btn-extra").forEach(btn => {
+        btn.onclick = () => {
+          if (!state.running) return;
+          const id = btn.dataset.extra;
+          state.extras = state.extras.includes(id) ? [] : [id];
+          beep(640, 0.06);
+          renderStage();
+        };
+      });
+
+      $("clearBtn").onclick = () => {
+        state.scoops = [];
+        state.extras = [];
+        setFeedback("Tezgâh temizlendi.", true);
+        renderStage();
+      };
+
+      $("serveBtn").onclick = () => {
+        if (!state.running) return;
+        const o = state.order;
+        const sameBase = state.base === o.base;
+        const sameScoops = state.scoops.length === o.scoops.length &&
+          state.scoops.every((id, i) => id === o.scoops[i]);
+        const sameExtra = (state.extras[0] || null) === o.extra;
+
+        if (sameBase && sameScoops && sameExtra) {
+          state.combo += 1;
+          const gain = 15 + (state.combo - 1) * 5;
+          state.score += gain;
+          beep(780, 0.12);
+          setFeedback(`Mükemmel! +${gain} puan`, true);
+          state.scoops = [];
+          state.extras = [];
+          createOrder();
+        } else {
+          state.combo = 0;
+          beep(220, 0.14);
+          setFeedback("Siparişle uyuşmadı, tekrar dene.", false);
         }
-      }, 1000);
+        updateHud();
+        renderStage();
+      };
+
+      $("restartBtn").onclick = () => {
+        state.score = 0;
+        state.combo = 0;
+        state.time = 60;
+        state.scoops = [];
+        state.extras = [];
+        state.running = true;
+        setFeedback("Yeni vardiya başladı!", true);
+        createOrder();
+        updateHud();
+        renderStage();
+      };
     }
 
-    initButtons();
-    newOrder();
-    renderCup();
-    startTimer();
+    function updateHud() {
+      $("score").textContent = state.score;
+      $("combo").textContent = state.combo;
+      $("time").textContent = state.time;
+    }
+
+    initControls();
+    createOrder();
+    updateHud();
+    renderStage();
+
+    setInterval(() => {
+      if (!state.running) return;
+      state.time -= 1;
+      updateHud();
+      if (state.time <= 0) {
+        state.running = false;
+        setFeedback(`Süre doldu! Toplam puan: ${state.score}`, false);
+      }
+    }, 1000);
   </script>
 </body>
 </html>
